@@ -644,6 +644,18 @@ export default function EmployeesPage() {
                   </select>
                 </div>
                 <div>
+                  <label className="font-semibold text-slate-700 block mb-1">Giới tính</label>
+                  <select
+                    value={formData.gender}
+                    onChange={(e) => setFormData({ ...formData, gender: e.target.value })}
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:border-blue-500"
+                  >
+                    <option value="MALE">Nam</option>
+                    <option value="FEMALE">Nữ</option>
+                    <option value="OTHER">Khác</option>
+                  </select>
+                </div>
+                <div>
                   <label className="font-semibold text-slate-700 block mb-1">Lương cơ bản (VND)</label>
                   <input
                     type="number"
