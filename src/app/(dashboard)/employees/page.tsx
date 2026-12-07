@@ -599,6 +599,39 @@ export default function EmployeesPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
+                  <label className="font-semibold text-slate-700 block mb-1">Chức vụ *</label>
+                  <select
+                    value={formData.positionId}
+                    onChange={(e) => setFormData({ ...formData, positionId: e.target.value })}
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:border-blue-500"
+                  >
+                    <option value="">-- Tự động theo phòng ban --</option>
+                    {(departments.find((d) => d.id === formData.departmentId)?.positions || []).map((p: any) => (
+                      <option key={p.id} value={p.id}>
+                        {p.title}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="font-semibold text-slate-700 block mb-1">Quyền hệ thống</label>
+                  <select
+                    value={formData.role}
+                    onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:border-blue-500"
+                  >
+                    <option value="EMPLOYEE">Nhân viên</option>
+                    <option value="MANAGER">Quản lý</option>
+                    <option value="HR_ADMIN">Quản trị HR</option>
+                    <option value="PAYROLL">Tính lương</option>
+                    <option value="AUDITOR">Kiểm toán</option>
+                    <option value="SUPER_ADMIN">Super Admin</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
                   <label className="font-semibold text-slate-700 block mb-1">Loại hợp đồng</label>
                   <select
                     value={formData.contractType}
