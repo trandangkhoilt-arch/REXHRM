@@ -13,6 +13,7 @@ export async function GET(req: NextRequest) {
       include: {
         branch: { select: { id: true, name: true, code: true } },
         manager: { select: { id: true, fullName: true, employeeCode: true, avatarUrl: true } },
+        positions: { select: { id: true, title: true, code: true }, orderBy: { title: "asc" } },
         _count: { select: { employees: true, positions: true } },
       },
       orderBy: { code: "asc" },

@@ -112,7 +112,14 @@ export async function POST(req: NextRequest) {
       if (!posExists) validPositionId = null;
     }
     if (!validPositionId) {
-      const defaultPos = await prisma.position.findFirst({ where: { orgId: session.orgId } });
+      const defaultPos =
+        (await prisma.position.findFirst({
+          where: { orgId: session.orgId, title: { contains: "Nhân viên" } },
+        })) ||
+        (await prisma.position.findFirst({
+          where: { orgId: session.orgId, title: { not: { contains: "Giám" } } },
+        })) ||
+        (await prisma.position.findFirst({ where: { orgId: session.orgId } }));
       if (!defaultPos) {
         return NextResponse.json(
           { success: false, error: "Hệ thống chưa có danh mục Chức vụ nào." },

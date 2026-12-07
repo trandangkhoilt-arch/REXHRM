@@ -605,12 +605,14 @@ export default function EmployeesPage() {
                     onChange={(e) => setFormData({ ...formData, positionId: e.target.value })}
                     className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:border-blue-500"
                   >
-                    <option value="">-- Tự động theo phòng ban --</option>
-                    {(departments.find((d) => d.id === formData.departmentId)?.positions || []).map((p: any) => (
-                      <option key={p.id} value={p.id}>
-                        {p.title}
-                      </option>
-                    ))}
+                    <option value="">-- Chọn chức vụ --</option>
+                    {departments.flatMap((d) =>
+                      (d.positions || []).map((p: any) => (
+                        <option key={p.id} value={p.id}>
+                          {p.title} ({d.name})
+                        </option>
+                      ))
+                    )}
                   </select>
                 </div>
                 <div>
