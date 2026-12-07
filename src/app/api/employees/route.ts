@@ -98,11 +98,28 @@ export async function POST(req: NextRequest) {
       password = "123456",
     } = body;
 
-    if (!firstName || !lastName || !email || !departmentId || !positionId || !branchId) {
+    if (!firstName || !lastName || !email || !departmentId || !branchId) {
       return NextResponse.json(
         { success: false, error: "Vui lòng nhập đầy đủ các trường thông tin bắt buộc." },
         { status: 400 }
       );
+    }
+
+    // Ensure valid positionId (fallback to first available position in org)
+    let validPositionId = positionId;
+    if (validPositionId) {
+      const posExists = await prisma.position.findUnique({ where: { id: validPositionId } });
+      if (!posExists) validPositionId = null;
+    }
+    if (!validPositionId) {
+      const defaultPos = await prisma.position.findFirst({ where: { orgId: session.orgId } });
+      if (!defaultPos) {
+        return NextResponse.json(
+          { success: false, error: "Hệ thống chưa có danh mục Chức vụ nào." },
+          { status: 400 }
+        );
+      }
+      validPositionId = defaultPos.id;
     }
 
     const existingUser = await prisma.user.findUnique({
@@ -140,7 +157,7 @@ export async function POST(req: NextRequest) {
           userId: newUser.id,
           branchId,
           departmentId,
-          positionId,
+          positionId: validPositionId,
           managerId: managerId || null,
           employeeCode,
           firstName: firstName.trim(),
