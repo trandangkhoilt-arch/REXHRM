@@ -106,31 +106,19 @@ export async function POST(req: NextRequest) {
         { latitude: branch.latitude, longitude: branch.longitude }
       );
 
-      if (distanceToBranch <= effectiveRadius) {
+      if (distanceToBranch <= branch.radiusMeters) {
         geofenceStatus = GeofenceStatus.INSIDE;
       } else {
         geofenceStatus = GeofenceStatus.OUTSIDE;
-        
-        // If strict mode is enforced and distance is exceeded, reject
-        if (strictMode) {
-          return NextResponse.json(
-            {
-              success: false,
-              error: `Bạn đang cách cơ sở làm việc ${Math.round(distanceToBranch)}m, vượt quá bán kính quy định (${branch.radiusMeters}m). Hãy bấm "Đồng bộ vị trí làm văn phòng" hoặc di chuyển vào gần cơ sở.`,
-            },
-            { status: 400 }
-          );
-        }
 
-        // Otherwise: Record off-location risk flag but allow check-in to proceed with actual GPS saved
         await prisma.attendanceRiskFlag.create({
           data: {
             orgId: session.orgId,
             employeeId: currentEmployeeId,
             riskType: RiskType.OFF_LOCATION,
-            severity: distanceToBranch > 5000 ? RiskSeverity.MEDIUM : RiskSeverity.LOW,
-            riskScore: distanceToBranch > 5000 ? 50 : 25,
-            description: `Chấm công GPS thực tế ngoài bán kính cơ sở (${Math.round(distanceToBranch)}m so với bán kính ${branch.radiusMeters}m).`,
+            severity: distanceToBranch > 5000 ? RiskSeverity.HIGH : RiskSeverity.MEDIUM,
+            riskScore: distanceToBranch > 5000 ? 75 : 50,
+            description: `Chấm công GPS thất bại do ngoài bán kính cơ sở (${Math.round(distanceToBranch)}m so với bán kính ${branch.radiusMeters}m).`,
             evidence: JSON.stringify({
               realLat: latitude,
               realLng: longitude,
@@ -141,6 +129,14 @@ export async function POST(req: NextRequest) {
             }),
           },
         });
+
+        return NextResponse.json(
+          {
+            success: false,
+            error: `Chấm công không thành công! Bạn đang cách trụ sở ${Math.round(distanceToBranch)}m, vượt quá bán kính quy định (${branch.radiusMeters}m). Vui lòng di chuyển vào trong phạm vi công ty.`,
+          },
+          { status: 400 }
+        );
       }
     }
 
