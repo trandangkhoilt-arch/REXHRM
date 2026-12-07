@@ -74,7 +74,7 @@ export async function POST(req: NextRequest) {
     const session = await getSessionUser(req);
     if (!session) return unauthenticatedResponse();
 
-    if (!hasRole(session.role, [RoleType.SUPER_ADMIN, RoleType.HR_ADMIN, RoleType.MANAGER, RoleType.PAYROLL_ADMIN])) {
+    if (!hasRole(session.role, [RoleType.SUPER_ADMIN, RoleType.HR_ADMIN, RoleType.MANAGER, RoleType.PAYROLL])) {
       return unauthorizedResponse("Chỉ Giám đốc, Quản trị HR, Quản lý hoặc Kế toán trưởng mới có quyền tạo hồ sơ nhân viên mới.");
     }
 
