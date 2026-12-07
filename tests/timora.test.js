@@ -57,7 +57,7 @@ test("Scenario 3: GPS accuracy insufficient rejection", () => {
 });
 
 // 2. Dynamic QR Station HMAC validation tests
-const QR_SECRET = "nexhrm-station-dynamic-qr-hmac-secret-salt-2026";
+const QR_SECRET = "timora-station-dynamic-qr-hmac-secret-salt-2026";
 function computeStationHMAC(stationCode, stationSeed, timeWindow) {
   const message = `${stationCode}:${stationSeed}:${timeWindow}:${QR_SECRET}`;
   return crypto.createHmac("sha256", QR_SECRET).update(message).digest("hex").slice(0, 16);

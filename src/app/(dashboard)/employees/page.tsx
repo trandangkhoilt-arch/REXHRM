@@ -465,7 +465,7 @@ export default function EmployeesPage() {
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="an.nguyen@nexhrm.vn"
+                    placeholder="an.nguyen@timora.vn"
                     className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:border-blue-500"
                   />
                 </div>

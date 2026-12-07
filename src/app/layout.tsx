@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "NexHRM – Quản lý nhân sự & Chấm công thông minh",
+  title: "Timora – Quản lý nhân sự & Chấm công thông minh",
   description: "Hệ thống hiện đại hóa công tác quản lý, theo dõi và chấm công nhân sự tại doanh nghiệp, cơ quan, tổ chức.",
   icons: {
     icon: "/favicon.ico",

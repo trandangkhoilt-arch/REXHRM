@@ -5,10 +5,10 @@ import { prisma } from "./prisma";
 import { RoleType } from "@prisma/client";
 
 const SECRET_KEY = new TextEncoder().encode(
-  process.env.JWT_SECRET || "nexhrm-jwt-secret-key-production-level-enterprise-encryption-2026"
+  process.env.JWT_SECRET || "timora-jwt-secret-key-production-level-enterprise-encryption-2026"
 );
 
-export const SESSION_COOKIE = process.env.SESSION_COOKIE_NAME || "nexhrm_session";
+export const SESSION_COOKIE = process.env.SESSION_COOKIE_NAME || "timora_session";
 
 export interface SessionPayload {
   userId: string;

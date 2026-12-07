@@ -1,4 +1,4 @@
-# Multi-stage Dockerfile for NexHRM Enterprise Production
+# Multi-stage Dockerfile for Timora Enterprise Production
 FROM node:20-alpine AS base
 
 FROM base AS deps

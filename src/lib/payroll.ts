@@ -1,5 +1,5 @@
 /**
- * NexHRM Payroll Engine.
+ * Timora Payroll Engine.
  * Computes monthly salaries from confirmed timesheets based on Vietnamese labor code regulations
  * and enterprise organizational policy parameters.
  */

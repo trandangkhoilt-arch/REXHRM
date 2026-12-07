@@ -4,7 +4,7 @@ const bcrypt = require("bcryptjs");
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log("🌱 Starting NexHRM enterprise database seed...");
+  console.log("🌱 Starting Timora enterprise database seed...");
 
   // Clean existing data in reverse order of foreign keys
   await prisma.auditLog.deleteMany();
@@ -40,17 +40,17 @@ async function main() {
   await prisma.organization.deleteMany();
 
   const defaultPasswordHash = await bcrypt.hash("123456", 10);
-  const securePasswordHash = await bcrypt.hash("NexHRM@2026", 10);
+  const securePasswordHash = await bcrypt.hash("Timora@2026", 10);
 
   // 1. Organization
   const org = await prisma.organization.create({
     data: {
-      name: "Tổng Công Ty Công Nghệ & Dịch Vụ NexHRM Việt Nam",
-      code: "NEXHRM_VN",
+      name: "Tổng Công Ty Công Nghệ & Dịch Vụ Timora Việt Nam",
+      code: "TIMORA_VN",
       taxCode: "0109887766",
       address: "Tầng 18, Tòa nhà Keangnam Landmark 72, Nam Từ Liêm, Hà Nội",
       phone: "024-3998-8888",
-      email: "contact@nexhrm.vn",
+      email: "contact@timora.vn",
       logoUrl: "/logo.png",
       timezone: "Asia/Ho_Chi_Minh",
     },
@@ -64,7 +64,7 @@ async function main() {
       code: "HN_HQ",
       address: "Tòa nhà Keangnam Landmark 72, Phạm Hùng, Nam Từ Liêm, Hà Nội",
       phone: "024-3998-8888",
-      email: "hanoi@nexhrm.vn",
+      email: "hanoi@timora.vn",
       latitude: 21.016934,
       longitude: 105.784111,
       radiusMeters: 200.0,
@@ -80,7 +80,7 @@ async function main() {
       code: "HCM_BR",
       address: "Tòa nhà Bitexco Financial Tower, Số 2 Hải Triều, Bến Nghé, Quận 1, TP. HCM",
       phone: "028-3888-9999",
-      email: "hcm@nexhrm.vn",
+      email: "hcm@timora.vn",
       latitude: 10.771971,
       longitude: 106.704386,
       radiusMeters: 200.0,
@@ -349,7 +349,7 @@ async function main() {
   const uAdmin = await prisma.user.create({
     data: {
       orgId: org.id,
-      email: "admin@nexhrm.vn",
+      email: "admin@timora.vn",
       passwordHash: securePasswordHash,
       role: RoleType.SUPER_ADMIN,
       status: UserStatus.ACTIVE,
@@ -369,7 +369,7 @@ async function main() {
       gender: Gender.MALE,
       dateOfBirth: new Date("1985-05-15"),
       phone: "0901234567",
-      email: "admin@nexhrm.vn",
+      email: "admin@timora.vn",
       avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
       joinDate: new Date("2020-01-01"),
       contractType: ContractType.OFFICIAL,
@@ -383,7 +383,7 @@ async function main() {
   const uHR = await prisma.user.create({
     data: {
       orgId: org.id,
-      email: "hr@nexhrm.vn",
+      email: "hr@timora.vn",
       passwordHash: securePasswordHash,
       role: RoleType.HR_ADMIN,
       status: UserStatus.ACTIVE,
@@ -404,7 +404,7 @@ async function main() {
       gender: Gender.FEMALE,
       dateOfBirth: new Date("1990-08-20"),
       phone: "0902345678",
-      email: "hr@nexhrm.vn",
+      email: "hr@timora.vn",
       avatarUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
       joinDate: new Date("2021-03-01"),
       contractType: ContractType.OFFICIAL,
@@ -419,7 +419,7 @@ async function main() {
   const uManager = await prisma.user.create({
     data: {
       orgId: org.id,
-      email: "manager@nexhrm.vn",
+      email: "manager@timora.vn",
       passwordHash: securePasswordHash,
       role: RoleType.MANAGER,
       status: UserStatus.ACTIVE,
@@ -440,7 +440,7 @@ async function main() {
       gender: Gender.MALE,
       dateOfBirth: new Date("1988-11-12"),
       phone: "0903456789",
-      email: "manager@nexhrm.vn",
+      email: "manager@timora.vn",
       avatarUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
       joinDate: new Date("2021-06-15"),
       contractType: ContractType.OFFICIAL,
@@ -455,7 +455,7 @@ async function main() {
   const uEmp = await prisma.user.create({
     data: {
       orgId: org.id,
-      email: "employee@nexhrm.vn",
+      email: "employee@timora.vn",
       passwordHash: securePasswordHash,
       role: RoleType.EMPLOYEE,
       status: UserStatus.ACTIVE,
@@ -476,7 +476,7 @@ async function main() {
       gender: Gender.MALE,
       dateOfBirth: new Date("1996-03-25"),
       phone: "0904567890",
-      email: "employee@nexhrm.vn",
+      email: "employee@timora.vn",
       avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
       joinDate: new Date("2022-09-01"),
       contractType: ContractType.OFFICIAL,
@@ -490,7 +490,7 @@ async function main() {
   const uPayroll = await prisma.user.create({
     data: {
       orgId: org.id,
-      email: "payroll@nexhrm.vn",
+      email: "payroll@timora.vn",
       passwordHash: securePasswordHash,
       role: RoleType.PAYROLL,
       status: UserStatus.ACTIVE,
@@ -511,7 +511,7 @@ async function main() {
       gender: Gender.FEMALE,
       dateOfBirth: new Date("1993-07-08"),
       phone: "0905678901",
-      email: "payroll@nexhrm.vn",
+      email: "payroll@timora.vn",
       avatarUrl: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150",
       joinDate: new Date("2022-02-15"),
       contractType: ContractType.OFFICIAL,
@@ -525,7 +525,7 @@ async function main() {
   const uAuditor = await prisma.user.create({
     data: {
       orgId: org.id,
-      email: "auditor@nexhrm.vn",
+      email: "auditor@timora.vn",
       passwordHash: securePasswordHash,
       role: RoleType.AUDITOR,
       status: UserStatus.ACTIVE,
@@ -546,7 +546,7 @@ async function main() {
       gender: Gender.MALE,
       dateOfBirth: new Date("1991-12-05"),
       phone: "0906789012",
-      email: "auditor@nexhrm.vn",
+      email: "auditor@timora.vn",
       avatarUrl: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150",
       joinDate: new Date("2022-05-10"),
       contractType: ContractType.OFFICIAL,
@@ -584,7 +584,7 @@ async function main() {
     const ln = lastNames[i % lastNames.length];
     const fullName = `${ln} ${mn} ${fn}`;
     const code = `NEX-${String(i).padStart(3, "0")}`;
-    const email = `nhanvien${i}@nexhrm.vn`;
+    const email = `nhanvien${i}@timora.vn`;
 
     // Department & Position distribution
     const d = depts[i % depts.length];
@@ -1001,7 +1001,7 @@ async function main() {
         action: "INITIALIZE_SYSTEM",
         entity: "Organization",
         entityId: org.id,
-        details: JSON.stringify({ message: "Khởi tạo hệ thống NexHRM thành công với cấu hình bảo mật đa tầng." }),
+        details: JSON.stringify({ message: "Khởi tạo hệ thống Timora thành công với cấu hình bảo mật đa tầng." }),
       },
       {
         orgId: org.id,

@@ -1,6 +1,6 @@
 import crypto from "crypto";
 
-const QR_SYSTEM_SECRET = process.env.QR_SECRET_KEY || "nexhrm-station-dynamic-qr-hmac-secret-salt-2026";
+const QR_SYSTEM_SECRET = process.env.QR_SECRET_KEY || "timora-station-dynamic-qr-hmac-secret-salt-2026";
 
 export interface DynamicQRData {
   stationCode: string;

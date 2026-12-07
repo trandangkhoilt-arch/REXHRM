@@ -69,7 +69,7 @@ export function Navbar({ user }: NavbarProps) {
           <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-black text-sm">
             N
           </div>
-          <span className="font-extrabold text-slate-800 text-base">NexHRM</span>
+          <span className="font-extrabold text-slate-800 text-base">Timora</span>
         </div>
 
         <div className="hidden sm:flex items-center relative w-64 md:w-80">

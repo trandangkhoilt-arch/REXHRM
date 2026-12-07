@@ -1,10 +1,10 @@
-# NexHRM – Hệ Thống Quản Lý Nhân Sự & Chấm Công Thông Minh Đa Nền Tảng
+# Timora – Hệ Thống Quản Lý Nhân Sự & Chấm Công Thông Minh Đa Nền Tảng
 
 Hệ thống hiện đại hóa toàn diện công tác quản trị nhân sự, lịch làm việc, tính lương tự động (C&B) và chấm công thông minh chống gian lận đa tầng. Được thiết kế chuyên biệt cho doanh nghiệp, cơ quan hành chính và tổ chức có nhiều phòng ban, chi nhánh và cơ sở làm việc.
 
-- 🌐 **Live Demo (Cloudflare Pages)**: [https://nexhrm.pages.dev](https://nexhrm.pages.dev)
+- 🌐 **Live Demo (Cloudflare Pages)**: [https://timora.pages.dev](https://timora.pages.dev)
 - 📦 **GitHub Repository**: [https://github.com/trandangkhoilt-arch/REXHRM](https://github.com/trandangkhoilt-arch/REXHRM)
-- ⚡ **Cloudflare Project**: `nexhrm` (Cloudflare Pages & Workers)
+- ⚡ **Cloudflare Project**: `timora` (Cloudflare Pages & Workers)
 
 ---
 
@@ -42,16 +42,16 @@ Hệ thống hiện đại hóa toàn diện công tác quản trị nhân sự,
 
 ## II. DANH SÁCH TÀI KHOẢN MẪU TRẢI NGHIỆM (DEMO ACCOUNTS)
 
-Mật khẩu chung cho tất cả tài khoản quản trị mẫu: **`NexHRM@2026`** (hoặc `123456` cho các tài khoản nhân viên từ 7 đến 61).
+Mật khẩu chung cho tất cả tài khoản quản trị mẫu: **`Timora@2026`** (hoặc `123456` cho các tài khoản nhân viên từ 7 đến 61).
 
 | Vai trò (Role) | Email Đăng Nhập | Họ và Tên | Quyền hạn chính |
 | :--- | :--- | :--- | :--- |
-| **Super Admin** | `admin@nexhrm.vn` | Nguyễn Văn An | Toàn quyền hệ thống, phê duyệt bảng lương, cấu hình tổ chức |
-| **HR Admin** | `hr@nexhrm.vn` | Trần Thị Bích | Quản lý nhân viên, phòng ban, ca làm, chốt kỳ bảng công |
-| **Manager** | `manager@nexhrm.vn` | Lê Hoàng Nam | Trưởng phòng CNTT, theo dõi lịch, duyệt đơn từ nhân viên cấp dưới |
-| **Employee** | `employee@nexhrm.vn` | Phạm Minh Đức | Chấm công vào/ra, gửi đơn từ, xem lịch làm và phiếu lương cá nhân |
-| **Payroll (C&B)** | `payroll@nexhrm.vn` | Đỗ Phương Thảo | Chuyên viên tính lương, chạy engine bảng lương, kiểm tra thuế |
-| **Auditor** | `auditor@nexhrm.vn` | Vũ Quốc Khánh | Kiểm toán viên, kiểm tra báo cáo, đối soát cảnh báo và Audit Logs |
+| **Super Admin** | `admin@timora.vn` | Nguyễn Văn An | Toàn quyền hệ thống, phê duyệt bảng lương, cấu hình tổ chức |
+| **HR Admin** | `hr@timora.vn` | Trần Thị Bích | Quản lý nhân viên, phòng ban, ca làm, chốt kỳ bảng công |
+| **Manager** | `manager@timora.vn` | Lê Hoàng Nam | Trưởng phòng CNTT, theo dõi lịch, duyệt đơn từ nhân viên cấp dưới |
+| **Employee** | `employee@timora.vn` | Phạm Minh Đức | Chấm công vào/ra, gửi đơn từ, xem lịch làm và phiếu lương cá nhân |
+| **Payroll (C&B)** | `payroll@timora.vn` | Đỗ Phương Thảo | Chuyên viên tính lương, chạy engine bảng lương, kiểm tra thuế |
+| **Auditor** | `auditor@timora.vn` | Vũ Quốc Khánh | Kiểm toán viên, kiểm tra báo cáo, đối soát cảnh báo và Audit Logs |
 
 ---
 
@@ -74,11 +74,11 @@ cp .env.example .env
 ```
 Nội dung file `.env`:
 ```env
-DATABASE_URL="postgresql://macbookpro@localhost:5432/nexhrm_db?schema=public"
-JWT_SECRET="nexhrm-jwt-secret-key-production-level-enterprise-encryption-2026"
-SESSION_COOKIE_NAME="nexhrm_session"
+DATABASE_URL="postgresql://macbookpro@localhost:5432/timora_db?schema=public"
+JWT_SECRET="timora-jwt-secret-key-production-level-enterprise-encryption-2026"
+SESSION_COOKIE_NAME="timora_session"
 NEXT_PUBLIC_APP_URL="http://localhost:3000"
-QR_SECRET_KEY="nexhrm-station-dynamic-qr-hmac-secret-salt-2026"
+QR_SECRET_KEY="timora-station-dynamic-qr-hmac-secret-salt-2026"
 LIVENESS_PROVIDER="internal_test"
 NODE_ENV="development"
 ```

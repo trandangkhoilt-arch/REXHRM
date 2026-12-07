@@ -48,7 +48,7 @@ export async function GET(req: NextRequest) {
       return new NextResponse(csvData, {
         headers: {
           "Content-Type": "text/csv; charset=utf-8",
-          "Content-Disposition": 'attachment; filename="danh_sach_nhan_vien_nexhrm.csv"',
+          "Content-Disposition": 'attachment; filename="danh_sach_nhan_vien_timora.csv"',
         },
       });
     }
@@ -57,7 +57,7 @@ export async function GET(req: NextRequest) {
     return new NextResponse(new Uint8Array(excelBuffer), {
       headers: {
         "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        "Content-Disposition": 'attachment; filename="danh_sach_nhan_vien_nexhrm.xlsx"',
+        "Content-Disposition": 'attachment; filename="danh_sach_nhan_vien_timora.xlsx"',
       },
     });
   } catch (error: any) {

@@ -6,8 +6,8 @@ import { ShieldCheck, Lock, Mail, ArrowRight, UserCheck, AlertCircle } from "luc
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("admin@nexhrm.vn");
-  const [password, setPassword] = useState("NexHRM@2026");
+  const [email, setEmail] = useState("admin@timora.vn");
+  const [password, setPassword] = useState("Timora@2026");
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -37,7 +37,7 @@ export default function LoginPage() {
     }
   };
 
-  const setDemoAccount = (demoEmail: string, demoPass = "NexHRM@2026") => {
+  const setDemoAccount = (demoEmail: string, demoPass = "Timora@2026") => {
     setEmail(demoEmail);
     setPassword(demoPass);
     setErrorMsg("");
@@ -87,7 +87,7 @@ export default function LoginPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@nexhrm.vn"
+                  placeholder="name@timora.vn"
                   className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
                 />
               </div>
@@ -133,7 +133,7 @@ export default function LoginPage() {
             <div className="grid grid-cols-3 gap-1.5 text-center">
               <button
                 type="button"
-                onClick={() => setDemoAccount("admin@nexhrm.vn")}
+                onClick={() => setDemoAccount("admin@timora.vn")}
                 className="p-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 text-[10px] font-semibold text-slate-700 hover:text-blue-600 transition-colors truncate"
                 title="Super Admin (Toàn quyền)"
               >
@@ -141,7 +141,7 @@ export default function LoginPage() {
               </button>
               <button
                 type="button"
-                onClick={() => setDemoAccount("hr@nexhrm.vn")}
+                onClick={() => setDemoAccount("hr@timora.vn")}
                 className="p-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 text-[10px] font-semibold text-slate-700 hover:text-blue-600 transition-colors truncate"
                 title="HR Admin (Nhân sự)"
               >
@@ -149,7 +149,7 @@ export default function LoginPage() {
               </button>
               <button
                 type="button"
-                onClick={() => setDemoAccount("manager@nexhrm.vn")}
+                onClick={() => setDemoAccount("manager@timora.vn")}
                 className="p-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 text-[10px] font-semibold text-slate-700 hover:text-blue-600 transition-colors truncate"
                 title="Manager (Trưởng phòng CNTT)"
               >
@@ -157,7 +157,7 @@ export default function LoginPage() {
               </button>
               <button
                 type="button"
-                onClick={() => setDemoAccount("employee@nexhrm.vn")}
+                onClick={() => setDemoAccount("employee@timora.vn")}
                 className="p-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 text-[10px] font-semibold text-slate-700 hover:text-blue-600 transition-colors truncate"
                 title="Employee (Nhân viên)"
               >
@@ -165,7 +165,7 @@ export default function LoginPage() {
               </button>
               <button
                 type="button"
-                onClick={() => setDemoAccount("payroll@nexhrm.vn")}
+                onClick={() => setDemoAccount("payroll@timora.vn")}
                 className="p-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 text-[10px] font-semibold text-slate-700 hover:text-blue-600 transition-colors truncate"
                 title="Payroll (Tính lương C&B)"
               >
@@ -173,7 +173,7 @@ export default function LoginPage() {
               </button>
               <button
                 type="button"
-                onClick={() => setDemoAccount("auditor@nexhrm.vn")}
+                onClick={() => setDemoAccount("auditor@timora.vn")}
                 className="p-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 text-[10px] font-semibold text-slate-700 hover:text-blue-600 transition-colors truncate"
                 title="Auditor (Kiểm toán)"
               >
@@ -184,7 +184,7 @@ export default function LoginPage() {
         </div>
 
         <p className="text-center text-[11px] text-slate-400">
-          NexHRM Enterprise Edition &copy; 2026. Bảo mật đa tầng chuẩn ISO 27001.
+          Timora Enterprise Edition &copy; 2026. Bảo mật đa tầng chuẩn ISO 27001.
         </p>
       </div>
     </div>
