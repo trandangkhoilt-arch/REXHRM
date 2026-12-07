@@ -49,10 +49,10 @@ export default function LoginPage() {
         {/* Brand Logo & Title */}
         <div className="text-center space-y-2">
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-600 text-white shadow-xl shadow-blue-500/30 mb-2">
-            <span className="text-2xl font-black">N</span>
+            <span className="text-2xl font-black">T</span>
           </div>
           <h1 className="text-2xl font-black text-white tracking-tight">
-            Nex<span className="text-blue-400">HRM</span>
+            Tim<span className="text-blue-400">ora</span>
           </h1>
           <p className="text-xs text-slate-400 max-w-xs mx-auto">
             Hệ thống Quản lý nhân sự & Chấm công thông minh đa nền tảng
