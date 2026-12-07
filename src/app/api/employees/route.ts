@@ -74,8 +74,8 @@ export async function POST(req: NextRequest) {
     const session = await getSessionUser(req);
     if (!session) return unauthenticatedResponse();
 
-    if (!hasRole(session.role, [RoleType.SUPER_ADMIN, RoleType.HR_ADMIN])) {
-      return unauthorizedResponse("Chỉ Quản trị viên và Nhân sự mới có quyền tạo hồ sơ nhân viên mới.");
+    if (!hasRole(session.role, [RoleType.SUPER_ADMIN, RoleType.HR_ADMIN, RoleType.MANAGER, RoleType.PAYROLL_ADMIN])) {
+      return unauthorizedResponse("Chỉ Giám đốc, Quản trị HR, Quản lý hoặc Kế toán trưởng mới có quyền tạo hồ sơ nhân viên mới.");
     }
 
     const body = await req.json();

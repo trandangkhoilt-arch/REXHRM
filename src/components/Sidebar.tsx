@@ -70,11 +70,11 @@ export function Sidebar({ user }: SidebarProps) {
         {!collapsed && (
           <div className="flex items-center space-x-2.5 overflow-hidden">
             <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white font-black text-lg shadow-sm shadow-blue-500/30">
-              N
+              T
             </div>
             <div>
               <span className="font-extrabold text-slate-800 tracking-tight text-lg leading-none">
-                Nex<span className="text-blue-600">HRM</span>
+                Tim<span className="text-blue-600">ora</span>
               </span>
               <p className="text-[10px] text-slate-400 font-medium tracking-wide">ENTERPRISE</p>
             </div>
