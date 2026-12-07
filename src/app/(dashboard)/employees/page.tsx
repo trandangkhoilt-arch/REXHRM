@@ -18,6 +18,7 @@ import {
   Mail,
   RefreshCw,
   X,
+  Trash2,
 } from "lucide-react";
 import { StatusBadge } from "@/components/StatusBadge";
 
@@ -123,6 +124,26 @@ export default function EmployeesPage() {
         fetchEmployees();
       } else {
         alert(data.error);
+      }
+    } catch (e: any) {
+      alert("Lỗi: " + e.message);
+    }
+  };
+
+  const handleDeleteEmployee = async (empId: string, fullName: string) => {
+    if (!confirm(`Bạn có chắc chắn muốn xóa nhân viên "${fullName}"? Hành động này không thể hoàn tác.`)) {
+      return;
+    }
+    try {
+      const res = await fetch(`/api/employees/${empId}`, {
+        method: "DELETE",
+      });
+      const data = await res.json();
+      if (data.success) {
+        alert(data.message);
+        fetchEmployees();
+      } else {
+        alert(data.error || "Không thể xóa nhân viên.");
       }
     } catch (e: any) {
       alert("Lỗi: " + e.message);
@@ -388,6 +409,13 @@ export default function EmployeesPage() {
                           ) : (
                             <Unlock className="w-4 h-4" />
                           )}
+                        </button>
+                        <button
+                          onClick={() => handleDeleteEmployee(e.id, e.fullName)}
+                          className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                          title="Xóa nhân viên"
+                        >
+                          <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
                     </td>

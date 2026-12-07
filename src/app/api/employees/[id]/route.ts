@@ -203,3 +203,57 @@ export async function PATCH(
     );
   }
 }
+
+export async function DELETE(
+  req: NextRequest,
+  { params }: { params: { id: string } }
+) {
+  try {
+    const session = await getSessionUser(req);
+    if (!session) return unauthenticatedResponse();
+
+    if (!hasRole(session.role, [RoleType.SUPER_ADMIN, RoleType.HR_ADMIN, RoleType.MANAGER, RoleType.PAYROLL])) {
+      return unauthorizedResponse("Chỉ các chức vụ chính (Giám đốc, HR, Quản lý, Tính lương) mới có quyền xóa nhân viên.");
+    }
+
+    const emp = await prisma.employee.findUnique({
+      where: { id: params.id },
+      include: { user: true },
+    });
+
+    if (!emp || emp.orgId !== session.orgId) {
+      return NextResponse.json({ success: false, error: "Không tìm thấy nhân viên." }, { status: 404 });
+    }
+
+    if (emp.userId === session.userId) {
+      return NextResponse.json({ success: false, error: "Không thể tự xóa tài khoản của chính mình." }, { status: 400 });
+    }
+
+    await prisma.$transaction(async (tx) => {
+      await tx.leaveBalance.deleteMany({ where: { employeeId: emp.id } });
+      await tx.attendanceSession.deleteMany({ where: { employeeId: emp.id } });
+      await tx.leaveRequest.deleteMany({ where: { employeeId: emp.id } });
+      await tx.timesheet.deleteMany({ where: { employeeId: emp.id } });
+      await tx.payrollItem.deleteMany({ where: { employeeId: emp.id } });
+      await tx.attendanceRiskFlag.deleteMany({ where: { employeeId: emp.id } });
+      await tx.scheduleAssignment.deleteMany({ where: { employeeId: emp.id } });
+      await tx.auditLog.deleteMany({ where: { employeeId: emp.id } });
+      await tx.employee.delete({ where: { id: emp.id } });
+      if (emp.userId) {
+        await tx.notification.deleteMany({ where: { userId: emp.userId } });
+        await tx.auditLog.deleteMany({ where: { userId: emp.userId } });
+        await tx.user.delete({ where: { id: emp.userId } });
+      }
+    });
+
+    return NextResponse.json({
+      success: true,
+      message: `Đã xóa nhân viên ${emp.fullName} (${emp.employeeCode}) khỏi hệ thống.`,
+    });
+  } catch (error: any) {
+    return NextResponse.json(
+      { success: false, error: "Lỗi xóa nhân viên: " + error.message },
+      { status: 500 }
+    );
+  }
+}
