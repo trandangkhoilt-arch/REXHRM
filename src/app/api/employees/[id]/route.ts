@@ -53,7 +53,7 @@ export async function PUT(
     const session = await getSessionUser(req);
     if (!session) return unauthenticatedResponse();
 
-    if (!hasRole(session.role, [RoleType.SUPER_ADMIN, RoleType.HR_ADMIN])) {
+    if (!hasRole(session.role, [RoleType.SUPER_ADMIN, RoleType.HR_ADMIN, RoleType.MANAGER, RoleType.PAYROLL])) {
       return unauthorizedResponse();
     }
 
@@ -154,7 +154,7 @@ export async function PATCH(
     const session = await getSessionUser(req);
     if (!session) return unauthenticatedResponse();
 
-    if (!hasRole(session.role, [RoleType.SUPER_ADMIN, RoleType.HR_ADMIN])) {
+    if (!hasRole(session.role, [RoleType.SUPER_ADMIN, RoleType.HR_ADMIN, RoleType.MANAGER, RoleType.PAYROLL])) {
       return unauthorizedResponse();
     }
 

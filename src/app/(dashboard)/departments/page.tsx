@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Building2, Users, Plus, X, Briefcase, MapPin } from "lucide-react";
+import { Building2, Users, Plus, X, Briefcase, MapPin, ArrowRightLeft } from "lucide-react";
 
 export default function DepartmentsPage() {
   const [departments, setDepartments] = useState<any[]>([]);
@@ -10,6 +10,10 @@ export default function DepartmentsPage() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [formData, setFormData] = useState({ name: "", code: "", branchId: "" });
   const [submitting, setSubmitting] = useState(false);
+  const [selectedDept, setSelectedDept] = useState<any>(null);
+  const [deptMembers, setDeptMembers] = useState<any[]>([]);
+  const [loadingMembers, setLoadingMembers] = useState(false);
+  const [transferringId, setTransferringId] = useState<string | null>(null);
 
   useEffect(() => {
     fetchData();
@@ -33,6 +37,45 @@ export default function DepartmentsPage() {
       // ignore
     } finally {
       setLoading(false);
+    }
+  };
+
+  const openMembersModal = async (dept: any) => {
+    setSelectedDept(dept);
+    setLoadingMembers(true);
+    try {
+      const res = await fetch(`/api/employees?departmentId=${dept.id}&limit=100`);
+      const data = await res.json();
+      if (data.success) {
+        setDeptMembers(data.employees || []);
+      }
+    } catch {
+      setDeptMembers([]);
+    } finally {
+      setLoadingMembers(false);
+    }
+  };
+
+  const handleTransferDepartment = async (empId: string, newDeptId: string) => {
+    if (!newDeptId || newDeptId === selectedDept?.id) return;
+    try {
+      setTransferringId(empId);
+      const res = await fetch(`/api/employees/${empId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ departmentId: newDeptId }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        await openMembersModal(selectedDept);
+        await fetchData();
+      } else {
+        alert(data.error || "Không thể điều chuyển nhân viên.");
+      }
+    } catch (e: any) {
+      alert("Lỗi: " + e.message);
+    } finally {
+      setTransferringId(null);
     }
   };
 
@@ -120,10 +163,13 @@ export default function DepartmentsPage() {
 
               {/* Stats Footer */}
               <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                <div className="flex items-center space-x-1.5 font-medium">
-                  <Users className="w-4 h-4 text-blue-600" />
-                  <span>{d._count?.employees || 0} nhân sự</span>
-                </div>
+                <button
+                  onClick={() => openMembersModal(d)}
+                  className="flex items-center space-x-1.5 font-semibold text-blue-600 hover:text-blue-700 hover:underline"
+                >
+                  <Users className="w-4 h-4" />
+                  <span>{d._count?.employees || 0} nhân sự (Xem & Điều chuyển)</span>
+                </button>
                 <div className="flex items-center space-x-1.5 font-medium">
                   <Briefcase className="w-4 h-4 text-purple-600" />
                   <span>{d._count?.positions || 0} chức danh</span>
@@ -205,6 +251,80 @@ export default function DepartmentsPage() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Department Members & Transfer Modal */}
+      {selectedDept && (
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 max-h-[85vh] flex flex-col">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div>
+                <h3 className="text-base font-bold text-slate-800">
+                  Thành viên: {selectedDept.name}
+                </h3>
+                <p className="text-xs text-slate-500">
+                  Xem thông tin nhân sự và điều chuyển sang phòng ban khác
+                </p>
+              </div>
+              <button
+                onClick={() => setSelectedDept(null)}
+                className="p-1 rounded-full text-slate-400 hover:text-slate-600"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="mt-4 overflow-y-auto space-y-2.5 pr-1">
+              {loadingMembers ? (
+                <div className="py-8 text-center text-xs text-slate-400">Đang tải danh sách thành viên...</div>
+              ) : deptMembers.length === 0 ? (
+                <div className="py-8 text-center text-xs text-slate-400">Chưa có nhân viên nào trong phòng ban này.</div>
+              ) : (
+                deptMembers.map((emp) => (
+                  <div
+                    key={emp.id}
+                    className="p-3 rounded-xl border border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  >
+                    <div className="flex items-center space-x-3">
+                      <img
+                        src={emp.avatarUrl || `https://i.pravatar.cc/100?u=${emp.employeeCode}`}
+                        alt={emp.fullName}
+                        className="w-9 h-9 rounded-full object-cover border border-slate-200"
+                      />
+                      <div>
+                        <p className="text-xs font-bold text-slate-800">
+                          {emp.fullName}{" "}
+                          <span className="font-mono text-[10px] text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded ml-1">
+                            {emp.employeeCode}
+                          </span>
+                        </p>
+                        <p className="text-[11px] text-slate-500">
+                          {emp.position?.title || "Nhân viên"} • {emp.email}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center space-x-2">
+                      <ArrowRightLeft className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                      <select
+                        disabled={transferringId === emp.id}
+                        value={selectedDept.id}
+                        onChange={(e) => handleTransferDepartment(emp.id, e.target.value)}
+                        className="px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-700 focus:ring-2 focus:ring-blue-500/20 outline-none"
+                      >
+                        {departments.map((dept) => (
+                          <option key={dept.id} value={dept.id}>
+                            {dept.name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
           </div>
         </div>
       )}
