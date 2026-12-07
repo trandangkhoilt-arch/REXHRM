@@ -213,6 +213,10 @@ export async function POST(req: NextRequest) {
       success: true,
       message: `Đã tạo nhân viên ${result.fullName} (${result.employeeCode}) thành công!`,
       employee: result,
+      credentials: {
+        email: email.toLowerCase().trim(),
+        password,
+      },
     });
   } catch (error: any) {
     console.error("Create employee error:", error);

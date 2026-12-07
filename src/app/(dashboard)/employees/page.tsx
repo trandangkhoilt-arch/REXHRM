@@ -154,7 +154,18 @@ export default function EmployeesPage() {
 
       const data = await res.json();
       if (data.success) {
-        alert(data.message);
+        const creds = data.credentials;
+        if (creds) {
+          const credText = `Email: ${creds.email} | Mật khẩu: ${creds.password}`;
+          try {
+            await navigator.clipboard.writeText(credText);
+            alert(`${data.message}\n\nThông tin đăng nhập (đã tự động sao chép):\n${credText}`);
+          } catch {
+            alert(`${data.message}\n\nThông tin đăng nhập:\n${credText}`);
+          }
+        } else {
+          alert(data.message);
+        }
         setShowAddModal(false);
         fetchEmployees();
       } else {
