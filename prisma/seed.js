@@ -345,7 +345,7 @@ async function main() {
   // 8. Core Users & Employees setup
   console.log("👤 Creating core system demo users (Admin, HR, Manager, Employee, Payroll, Auditor)...");
 
-  // User 1: Super Admin (Nguyễn Văn An)
+  // User 1: Super Admin (Trần Thị Lan Anh)
   const uAdmin = await prisma.user.create({
     data: {
       orgId: org.id,
@@ -363,10 +363,10 @@ async function main() {
       departmentId: deptBGD.id,
       positionId: posCEO.id,
       employeeCode: "NEX-001",
-      firstName: "An",
-      lastName: "Nguyễn Văn",
-      fullName: "Nguyễn Văn An",
-      gender: Gender.MALE,
+      firstName: "Lan Anh",
+      lastName: "Trần Thị",
+      fullName: "Trần Thị Lan Anh",
+      gender: Gender.FEMALE,
       dateOfBirth: new Date("1985-05-15"),
       phone: "0901234567",
       email: "admin@timora.vn",
@@ -584,7 +584,14 @@ async function main() {
     const ln = lastNames[i % lastNames.length];
     const fullName = `${ln} ${mn} ${fn}`;
     const code = `NEX-${String(i).padStart(3, "0")}`;
-    const email = `nhanvien${i}@timora.vn`;
+    const cleanName = fullName
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d")
+      .replace(/Đ/g, "D")
+      .toLowerCase()
+      .replace(/\s+/g, "");
+    const email = `${cleanName}${i}@timora.vn`;
 
     // Department & Position distribution
     const d = depts[i % depts.length];
@@ -827,83 +834,91 @@ async function main() {
     },
   });
 
-  // 15. Leave Requests Demo
+  // 15. Leave Requests Demo (3-4 người mỗi tháng từ 10/2026 đến 01/2027)
   console.log("📝 Generating leave requests demo...");
-  await prisma.leaveRequest.create({
-    data: {
-      employeeId: empEmp.id,
-      leaveTypeId: ltAnnual.id,
-      requestType: RequestType.ANNUAL_LEAVE,
-      startDate: new Date("2026-11-25"),
-      endDate: new Date("2026-11-26"),
-      durationDays: 2.0,
-      reason: "Giải quyết việc cá nhân gia đình tại quê nhà.",
-      status: RequestStatus.PENDING,
-      currentStep: 1,
-    },
-  });
+  const leaveMonths = [
+    { year: 2026, month: 10 },
+    { year: 2026, month: 11 },
+    { year: 2026, month: 12 },
+    { year: 2027, month: 1 },
+  ];
+  for (let mIdx = 0; mIdx < leaveMonths.length; mIdx++) {
+    const { year, month } = leaveMonths[mIdx];
+    const countPerMonth = (mIdx % 2 === 0) ? 4 : 3;
+    for (let k = 0; k < countPerMonth; k++) {
+      const empTarget = allEmployees[(mIdx * 5 + k + 2) % allEmployees.length];
+      const dayStart = 5 + k * 5;
+      const startD = new Date(Date.UTC(year, month - 1, dayStart));
+      const endD = new Date(Date.UTC(year, month - 1, dayStart + (k % 2)));
+      const isPending = year === 2027 && k === 0;
+      await prisma.leaveRequest.create({
+        data: {
+          employeeId: empTarget.id,
+          leaveTypeId: ltAnnual.id,
+          requestType: RequestType.ANNUAL_LEAVE,
+          startDate: startD,
+          endDate: endD,
+          durationDays: (k % 2) + 1,
+          reason: `Nghỉ phép định kỳ tháng ${month}/${year}.`,
+          status: isPending ? RequestStatus.PENDING : RequestStatus.APPROVED,
+          currentStep: isPending ? 1 : 2,
+          reviewedBy: isPending ? null : empAdmin.fullName,
+          reviewNotes: isPending ? null : "Đã duyệt đơn nghỉ phép.",
+        },
+      });
+    }
+  }
 
-  await prisma.leaveRequest.create({
-    data: {
-      employeeId: empManager.id,
-      leaveTypeId: ltAnnual.id,
-      requestType: RequestType.ANNUAL_LEAVE,
-      startDate: new Date("2026-11-10"),
-      endDate: new Date("2026-11-10"),
-      durationDays: 1.0,
-      reason: "Nghỉ phép cá nhân.",
-      status: RequestStatus.APPROVED,
-      reviewedBy: empAdmin.fullName,
-      reviewNotes: "Đã duyệt đơn nghỉ phép.",
-    },
-  });
-
-  // 16. Timesheet Demo (October 2026 & November 2026)
+  // 16. Timesheet Demo (October 2026 -> January 2027)
   console.log("📊 Creating Timesheet records...");
-  for (const emp of allEmployees.slice(0, 10)) {
-    await prisma.timesheet.create({
-      data: {
-        orgId: org.id,
-        employeeId: emp.id,
-        month: 10,
-        year: 2026,
-        standardDays: 22.0,
-        actualDays: 21.5,
-        lateCount: 1,
-        lateMinutes: 15,
-        earlyLeaveCount: 0,
-        earlyLeaveMinutes: 0,
-        absentDays: 0,
-        paidLeaveDays: 0.5,
-        unpaidLeaveDays: 0,
-        overtimeHours: 4.0,
-        totalWorkHours: 176.0,
-        status: TimesheetStatus.CONFIRMED,
-        confirmedBy: "Trần Thị Bích (HR)",
-        confirmedAt: new Date("2026-11-02"),
-      },
-    });
-
-    await prisma.timesheet.create({
-      data: {
-        orgId: org.id,
-        employeeId: emp.id,
-        month: 11,
-        year: 2026,
-        standardDays: 22.0,
-        actualDays: 14.5,
-        lateCount: emp.id === empEmp.id ? 2 : 0,
-        lateMinutes: emp.id === empEmp.id ? 35 : 0,
-        earlyLeaveCount: 0,
-        earlyLeaveMinutes: 0,
-        absentDays: 0,
-        paidLeaveDays: 1.0,
-        unpaidLeaveDays: 0,
-        overtimeHours: 2.0,
-        totalWorkHours: 116.0,
-        status: TimesheetStatus.DRAFT,
-      },
-    });
+  const tsMonths = [
+    { month: 10, year: 2026 },
+    { month: 11, year: 2026 },
+    { month: 12, year: 2026 },
+    { month: 1, year: 2027 },
+  ];
+  for (const { month, year } of tsMonths) {
+    for (const emp of allEmployees.slice(0, 10)) {
+      if (month === 10 && year === 2026) {
+        await prisma.timesheet.create({
+          data: {
+            orgId: org.id,
+            employeeId: emp.id,
+            month: 10,
+            year: 2026,
+            standardDays: 22.0,
+            actualDays: 21.5,
+            lateCount: 1,
+            lateMinutes: 15,
+            earlyLeaveCount: 0,
+            earlyLeaveMinutes: 0,
+            absentDays: 0.5,
+            overtimeHours: 4.0,
+            totalWorkHours: 176.0,
+            status: TimesheetStatus.LOCKED,
+          },
+        });
+      } else {
+        await prisma.timesheet.create({
+          data: {
+            orgId: org.id,
+            employeeId: emp.id,
+            month,
+            year,
+            standardDays: 22.0,
+            actualDays: 21.0,
+            lateCount: 0,
+            lateMinutes: 0,
+            earlyLeaveCount: 0,
+            earlyLeaveMinutes: 0,
+            absentDays: 1.0,
+            overtimeHours: 2.0,
+            totalWorkHours: 170.0,
+            status: year === 2027 ? TimesheetStatus.DRAFT : TimesheetStatus.CONFIRMED,
+          },
+        });
+      }
+    }
   }
 
   // 17. Payroll Period & Items Demo (October 2026)
@@ -920,7 +935,7 @@ async function main() {
       status: PayrollStatus.APPROVED,
       totalGrossSalary: 312000000,
       totalNetSalary: 275450000,
-      approvedBy: "Nguyễn Văn An (CEO)",
+      approvedBy: "Trần Thị Lan Anh (CEO)",
     },
   });
 
