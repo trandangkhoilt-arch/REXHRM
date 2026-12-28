@@ -16,11 +16,19 @@ import {
 import { StatusBadge } from "@/components/StatusBadge";
 
 export default function TimesheetsPage() {
-  const [month, setMonth] = useState(11);
+  const [month, setMonth] = useState(12);
   const [year, setYear] = useState(2026);
   const [timesheets, setTimesheets] = useState<any[]>([]);
+  const [userRole, setUserRole] = useState<string>("EMPLOYEE");
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/auth/me")
+      .then((r) => r.json())
+      .then((d) => { if (d.success) setUserRole(d.user?.role || "EMPLOYEE"); })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     fetchTimesheets();
@@ -107,23 +115,27 @@ export default function TimesheetsPage() {
             </select>
           </div>
 
-          <button
-            onClick={() => handlePeriodAction("CONFIRM")}
-            disabled={actionLoading}
-            className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-sm shadow-blue-600/30 flex items-center space-x-1 transition-all"
-          >
-            <CheckCircle2 className="w-3.5 h-3.5" />
-            <span>Xác nhận kỳ</span>
-          </button>
+          {(userRole === "SUPER_ADMIN" || userRole === "HR_ADMIN") && (
+            <>
+              <button
+                onClick={() => handlePeriodAction("CONFIRM")}
+                disabled={actionLoading}
+                className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-sm shadow-blue-600/30 flex items-center space-x-1 transition-all"
+              >
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>Xác nhận kỳ</span>
+              </button>
 
-          <button
-            onClick={() => handlePeriodAction("LOCK")}
-            disabled={actionLoading}
-            className="px-3 py-1.5 bg-purple-700 hover:bg-purple-800 text-white rounded-xl text-xs font-bold shadow-sm flex items-center space-x-1 transition-all"
-          >
-            <Lock className="w-3.5 h-3.5" />
-            <span>Khóa kỳ</span>
-          </button>
+              <button
+                onClick={() => handlePeriodAction("LOCK")}
+                disabled={actionLoading}
+                className="px-3 py-1.5 bg-purple-700 hover:bg-purple-800 text-white rounded-xl text-xs font-bold shadow-sm flex items-center space-x-1 transition-all"
+              >
+                <Lock className="w-3.5 h-3.5" />
+                <span>Khóa kỳ</span>
+              </button>
+            </>
+          )}
         </div>
       </div>
 

@@ -20,12 +20,17 @@ export default function PayrollPage() {
   const [periods, setPeriods] = useState<any[]>([]);
   const [selectedPeriodId, setSelectedPeriodId] = useState<string>("");
   const [payrollItems, setPayrollItems] = useState<any[]>([]);
+  const [userRole, setUserRole] = useState<string>("EMPLOYEE");
   const [loading, setLoading] = useState(true);
   const [calculating, setCalculating] = useState(false);
   const [selectedItem, setSelectedItem] = useState<any>(null);
   const [showSlipModal, setShowSlipModal] = useState(false);
 
   useEffect(() => {
+    fetch("/api/auth/me")
+      .then((r) => r.json())
+      .then((d) => { if (d.success) setUserRole(d.user?.role || "EMPLOYEE"); })
+      .catch(() => {});
     fetchPeriods();
   }, []);
 
@@ -140,27 +145,31 @@ export default function PayrollPage() {
             ))}
           </select>
 
-          <button
-            onClick={handleCalculatePayroll}
-            disabled={calculating}
-            className="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-sm shadow-blue-600/30 flex items-center space-x-1.5 transition-all"
-          >
-            <Calculator className="w-4 h-4" />
-            <span>{calculating ? "Đang tính..." : "Tính toán lương"}</span>
-          </button>
+          {(userRole === "SUPER_ADMIN" || userRole === "PAYROLL") && (
+            <button
+              onClick={handleCalculatePayroll}
+              disabled={calculating}
+              className="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-sm shadow-blue-600/30 flex items-center space-x-1.5 transition-all"
+            >
+              <Calculator className="w-4 h-4" />
+              <span>{calculating ? "Đang tính..." : "Tính toán lương"}</span>
+            </button>
+          )}
 
-          <button
-            onClick={handleApprovePayroll}
-            className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm shadow-emerald-600/30 flex items-center space-x-1.5 transition-all"
-          >
-            <CheckCircle2 className="w-4 h-4" />
-            <span>Duyệt & Phát hành</span>
-          </button>
+          {userRole === "SUPER_ADMIN" && (
+            <button
+              onClick={handleApprovePayroll}
+              className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm shadow-emerald-600/30 flex items-center space-x-1.5 transition-all"
+            >
+              <CheckCircle2 className="w-4 h-4" />
+              <span>Duyệt & Phát hành</span>
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Summary KPI Cards */}
-      {currentPeriod && (
+      {/* Summary KPI Cards (Hidden for EMPLOYEE) */}
+      {currentPeriod && userRole !== "EMPLOYEE" && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="nex-card p-4 space-y-1">
             <span className="text-[11px] text-slate-400 font-medium">Trạng thái kỳ lương</span>
@@ -175,13 +184,13 @@ export default function PayrollPage() {
           <div className="nex-card p-4 space-y-1">
             <span className="text-[11px] text-slate-400 font-medium">Tổng quỹ lương Gross</span>
             <p className="text-xl font-bold text-slate-800">
-              {currentPeriod.totalGrossSalary?.toLocaleString("vi-VN")} đ
+              {payrollItems.reduce((sum, i) => sum + (i.grossSalary || 0), 0).toLocaleString("vi-VN")} ₫
             </p>
           </div>
           <div className="nex-card p-4 space-y-1">
             <span className="text-[11px] text-slate-400 font-medium">Tổng thực lĩnh (Net)</span>
             <p className="text-xl font-bold text-emerald-700">
-              {currentPeriod.totalNetSalary?.toLocaleString("vi-VN")} đ
+              {payrollItems.reduce((sum, i) => sum + (i.netSalary || 0), 0).toLocaleString("vi-VN")} ₫
             </p>
           </div>
         </div>
