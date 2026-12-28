@@ -878,7 +878,7 @@ async function main() {
     { month: 1, year: 2027 },
   ];
   for (const { month, year } of tsMonths) {
-    for (const emp of allEmployees.slice(0, 10)) {
+    for (const emp of allEmployees) {
       if (month === 10 && year === 2026) {
         await prisma.timesheet.create({
           data: {
@@ -939,7 +939,7 @@ async function main() {
     },
   });
 
-  for (const emp of allEmployees.slice(0, 10)) {
+  for (const emp of allEmployees) {
     const base = emp.baseSalary;
     const actualSalary = (base / 22.0) * 21.5;
     const allowances = 1500000;
