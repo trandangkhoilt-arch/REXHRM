@@ -34,6 +34,7 @@ import {
 
 export default function DashboardPage() {
   const [data, setData] = useState<any>(null);
+  const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -43,11 +44,14 @@ export default function DashboardPage() {
   const fetchStats = async () => {
     try {
       setLoading(true);
-      const res = await fetch("/api/reports/stats");
-      const json = await res.json();
-      if (json.success) {
-        setData(json);
-      }
+      const [meRes, statsRes] = await Promise.all([
+        fetch("/api/auth/me"),
+        fetch("/api/reports/stats"),
+      ]);
+      const meJson = await meRes.json();
+      const statsJson = await statsRes.json();
+      if (meJson.success) setUser(meJson.user);
+      if (statsJson.success) setData(statsJson);
     } catch {
       // ignore
     } finally {
@@ -60,13 +64,94 @@ export default function DashboardPage() {
 
   const COLORS = ["#2563eb", "#06b6d4", "#10b981", "#f59e0b", "#8b5cf6", "#ec4899", "#64748b"];
 
+  if (user?.role === "EMPLOYEE") {
+    const emp = user.employee;
+    const todayStr = new Date().toLocaleDateString("vi-VN", {
+      weekday: "long",
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+    });
+
+    return (
+      <div className="space-y-6">
+        {/* Employee Greeting */}
+        <div className="nex-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white border-none">
+          <div className="flex items-center space-x-3.5">
+            <img
+              src={emp?.avatarUrl || "https://i.pravatar.cc/100"}
+              alt={emp?.fullName || "Nhân viên"}
+              className="w-12 h-12 rounded-2xl object-cover border-2 border-white/30"
+            />
+            <div>
+              <p className="text-xs text-blue-100">{todayStr}</p>
+              <h1 className="text-lg sm:text-xl font-extrabold tracking-tight">
+                Xin chào, {emp?.fullName || "Nhân viên"}
+              </h1>
+              <p className="text-xs text-blue-100">
+                {emp?.position?.title || "Nhân viên"} &bull; {emp?.department?.name || "Timora"}
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center space-x-2">
+            <a
+              href="/attendance"
+              className="px-4 py-2.5 rounded-xl bg-white text-blue-700 hover:bg-blue-50 text-xs font-bold shadow-sm flex items-center space-x-1.5 transition-all"
+            >
+              <Clock className="w-4 h-4" />
+              <span>Chấm công ngay</span>
+            </a>
+            <a
+              href="/requests"
+              className="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition-all"
+            >
+              Gửi đơn từ
+            </a>
+          </div>
+        </div>
+
+        {/* Attendance Quick Action */}
+        <AttendanceWidget />
+
+        {/* Quick Shortcuts */}
+        <div>
+          <h2 className="text-sm font-bold text-slate-800 mb-3">Truy cập nhanh</h2>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {[
+              { href: "/attendance", label: "Chấm công", icon: Clock, color: "text-blue-600 bg-blue-50" },
+              { href: "/schedules", label: "Lịch làm việc", icon: Calendar, color: "text-indigo-600 bg-indigo-50" },
+              { href: "/timesheets", label: "Bảng công", icon: CheckCircle2, color: "text-emerald-600 bg-emerald-50" },
+              { href: "/requests", label: "Đơn từ", icon: FileText, color: "text-amber-600 bg-amber-50" },
+              { href: "/payroll", label: "Phiếu lương", icon: TrendingUp, color: "text-purple-600 bg-purple-50" },
+              { href: "/profile", label: "Hồ sơ cá nhân", icon: Users, color: "text-slate-600 bg-slate-100" },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="nex-card p-4 flex flex-col items-center justify-center text-center space-y-2 hover:border-blue-300 transition-all"
+                >
+                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${item.color}`}>
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <span className="text-xs font-semibold text-slate-700">{item.label}</span>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       {/* Page Title & Quick Welcome */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="text-xl sm:text-2xl font-extrabold text-slate-800 tracking-tight">
-            Bảng điều khiển Tổng quan
+            Tổng quan
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
             Theo dõi thời gian thực tình hình nhân sự, chấm công và an toàn vận hành

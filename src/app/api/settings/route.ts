@@ -8,6 +8,9 @@ export async function GET(req: NextRequest) {
     const session = await getSessionUser(req);
     if (!session) return unauthenticatedResponse();
 
+    const canViewAudit = hasRole(session.role, [RoleType.SUPER_ADMIN, RoleType.AUDITOR]);
+    const canViewQR = hasRole(session.role, [RoleType.SUPER_ADMIN, RoleType.HR_ADMIN, RoleType.MANAGER]);
+
     const [organization, branches, qrStations, auditLogs] = await Promise.all([
       prisma.organization.findUnique({
         where: { id: session.orgId },
@@ -16,18 +19,22 @@ export async function GET(req: NextRequest) {
         where: { orgId: session.orgId },
         include: { workLocations: true },
       }),
-      prisma.qRStation.findMany({
-        where: { orgId: session.orgId },
-        include: { branch: { select: { name: true } } },
-      }),
-      prisma.auditLog.findMany({
-        where: { orgId: session.orgId },
-        include: {
-          user: { select: { email: true, role: true } },
-        },
-        orderBy: { createdAt: "desc" },
-        take: 50,
-      }),
+      canViewQR
+        ? prisma.qRStation.findMany({
+            where: { orgId: session.orgId },
+            include: { branch: { select: { name: true } } },
+          })
+        : Promise.resolve([]),
+      canViewAudit
+        ? prisma.auditLog.findMany({
+            where: { orgId: session.orgId },
+            include: {
+              user: { select: { email: true, role: true } },
+            },
+            orderBy: { createdAt: "desc" },
+            take: 50,
+          })
+        : Promise.resolve([]),
     ]);
 
     return NextResponse.json({

@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { Sidebar } from "@/components/Sidebar";
 import { Navbar } from "@/components/Navbar";
 import { MobileNav } from "@/components/MobileNav";
+import { RouteGuard } from "@/components/RouteGuard";
 
 export default async function DashboardLayout({
   children,
@@ -29,7 +30,7 @@ export default async function DashboardLayout({
         {/* Scrollable Main Area (with bottom padding for mobile bar) */}
         <main className="flex-1 overflow-y-auto p-4 sm:p-6 pb-24 md:pb-8">
           <div className="max-w-7xl mx-auto space-y-6">
-            {children}
+            <RouteGuard role={session.role}>{children}</RouteGuard>
           </div>
         </main>
 

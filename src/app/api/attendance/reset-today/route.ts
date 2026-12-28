@@ -1,12 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSessionUser, unauthenticatedResponse } from "@/lib/auth";
+import { getSessionUser, hasRole, unauthenticatedResponse, unauthorizedResponse } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { RoleType } from "@prisma/client";
 
 export async function POST(req: NextRequest) {
   try {
     const session = await getSessionUser(req);
     if (!session || !session.employee) {
       return unauthenticatedResponse();
+    }
+
+    if (!hasRole(session.role, [RoleType.SUPER_ADMIN, RoleType.HR_ADMIN])) {
+      return unauthorizedResponse("Nhân viên không có quyền đặt lại dữ liệu chấm công.");
     }
 
     const today = new Date();

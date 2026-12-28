@@ -403,15 +403,17 @@ export function AttendanceWidget() {
             </span>
           )}
 
-          <button
-            onClick={handleResetToday}
-            disabled={resettingToday}
-            title="Làm mới lại dữ liệu chấm công hôm nay để bạn có thể test lại từ đầu"
-            className="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs font-medium flex items-center space-x-1.5 transition-all shadow-sm"
-          >
-            <RotateCcw className={`w-3.5 h-3.5 text-slate-500 ${resettingToday ? "animate-spin" : ""}`} />
-            <span>{resettingToday ? "Đang làm mới..." : "Reset hôm nay"}</span>
-          </button>
+          {employee?.canSetOfficeLocation && (
+            <button
+              onClick={handleResetToday}
+              disabled={resettingToday}
+              title="Đặt lại dữ liệu chấm công hôm nay"
+              className="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs font-medium flex items-center space-x-1.5 transition-all shadow-sm"
+            >
+              <RotateCcw className={`w-3.5 h-3.5 text-slate-500 ${resettingToday ? "animate-spin" : ""}`} />
+              <span>{resettingToday ? "Đang xử lý..." : "Đặt lại dữ liệu chấm công"}</span>
+            </button>
+          )}
         </div>
       </div>
 

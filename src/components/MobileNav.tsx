@@ -26,10 +26,10 @@ export function MobileNav() {
 
   const mainTabs = [
     { label: "Trang chủ", href: "/", icon: Home },
-    { label: "Lịch", href: "/schedules", icon: Calendar },
-    { label: "Công", href: "/attendance", icon: Clock, isFeatured: true },
+    { label: "Lịch làm", href: "/schedules", icon: Calendar },
+    { label: "Chấm công", href: "/attendance", icon: Clock, isFeatured: true },
     { label: "Đơn từ", href: "/requests", icon: FileText },
-    { label: "Tôi", href: "/profile", icon: User },
+    { label: "Cá nhân", href: "/profile", icon: User },
   ];
 
   const adminTabs = [

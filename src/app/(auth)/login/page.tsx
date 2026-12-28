@@ -98,9 +98,15 @@ export default function LoginPage() {
                 <label className="block text-xs font-semibold text-slate-700">
                   Mật khẩu
                 </label>
-                <span className="text-[11px] text-blue-600 hover:underline cursor-pointer">
+                <button
+                  type="button"
+                  onClick={() =>
+                    alert("Vui lòng liên hệ Quản trị HR hoặc Super Admin (admin@timora.vn) để được cấp lại mật khẩu mới.")
+                  }
+                  className="text-[11px] text-blue-600 hover:underline cursor-pointer"
+                >
                   Quên mật khẩu?
-                </span>
+                </button>
               </div>
               <div className="relative">
                 <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
